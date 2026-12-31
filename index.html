@@ -169,6 +169,10 @@ button.on,.it.on,.tabs a.on{background-color:var(--a)!important;color:var(--on)!
 @media(max-width:520px){#fpn>div{grid-template-columns:1fr}}
 #qx{position:absolute;right:68px;top:50%;transform:translateY(-50%);width:32px;height:32px;padding:0;border-radius:50%;font-size:18px;line-height:1}.sbx input{padding-right:48px}
 .ls{border-radius:18px}.ls span{text-align:left}.lt{width:96px;aspect-ratio:16/9;object-fit:cover;border-radius:10px;flex:none;cursor:pointer}.ls:has(input:checked) .lt{opacity:.5}
+.cd .th .rl{position:absolute;left:0;right:0;bottom:0;height:6px;background:#0007}
+.cd .th .mk{position:absolute;bottom:0;width:5px;height:15px;background:#e53935;transform:translateX(-50%);border-radius:3px;box-shadow:0 0 8px #e53935;z-index:2}
+.cd .th .mt{position:absolute;top:8px;inset-inline-end:8px;background:#e53935;color:#fff;border-radius:8px;padding:2px 8px;font-size:13px;font-weight:700}
+.cs{max-width:760px;margin:0 auto}.csp{line-height:2.1}#ht .mvb{margin:4px 6px 4px 0}
 </style></head><body>
 <div id="app"><aside id="sd"></aside><main><div id="wn" hidden><span id="wt"></span><button id="wx">×</button></div>
 <div class="top"><button id="sbt" title="menu"><span class="hb"></span></button><button id="fb"><span class="hb"></span></button><div class="sbx"><input id="q" placeholder="ابحث..." autocomplete="off"><button id="go" aria-label="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button><div id="sg" hidden></div></div><button id="qs" class="ib"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></div><div id="fpn" class="pk" hidden><div><h4>تصفية البحث</h4><select id="ft"><option value="">الكل</option><option value="video">فيديو</option><option value="channel">قناة</option><option value="playlist">قائمة تشغيل</option></select>
@@ -320,14 +324,14 @@ function pick(t,o){return new Promise(r=>{const m=document.createElement('div');
 const subbed=c=>flat('sub').some(x=>x.n.ch.some(y=>y.id==c));
 function stop(){if(P){try{P.destroy()}catch(x){}P=null}cur=null;playing=false;wm(false)}
 function wm(on){const A=$('#app');if(!A)return;const was=A.classList.contains('wm');A.classList.toggle('wm',on);$('#sd').classList.remove('open')}
-async function watch(id,cat,lc){const IA=id.startsWith('ia:');
+async function watch(id,cat,lc,t0){const IA=id.startsWith('ia:');
  if(!IA&&location.protocol=='file:')return alert('افتح الموقع عبر http://localhost:8000 (خادم محلي) وليس بالنقر المزدوج على الملف، وإلا يرفض يوتيوب التشغيل (خطأ 153).');
  if(!IA&&(!window.YT||!YT.Player))await ytReady();if(!IA&&(!window.YT||!YT.Player))return alert('المشغّل يتحمّل، حاول بعد لحظة');
  stop();sec='watch';wm(true);LC=lc||null;M.scrollTop=0;
- M.innerHTML='<div class="wg"><div><div class="pv"><div id="yt"></div></div><div id="wi"></div><div id="lk"></div><div id="lc"></div></div></div>';
+ M.innerHTML='<div class="wg"><div><div class="pv"><div id="yt"></div></div><div id="wi"></div><div id="ht"></div><div id="lk"></div><div id="lc"></div></div></div>';
  cur={id,cat:cat||(subbed(V[id]?.cid)?'sub':'rnd'),ia:IA};LCH='';PLID='';setHash();
- if(IA)$('#yt').outerHTML=`<iframe id="yt" src="https://archive.org/embed/${encodeURIComponent(id.slice(3))}" allowfullscreen></iframe>`;else P=new YT.Player('yt',{videoId:id,playerVars:{autoplay:1,origin:location.origin},events:{onStateChange:e=>playing=e.data==1}});
- lctx();
+ if(IA)$('#yt').outerHTML=`<iframe id="yt" src="https://archive.org/embed/${encodeURIComponent(id.slice(3))}" allowfullscreen></iframe>`;else P=new YT.Player('yt',{videoId:id,playerVars:{autoplay:1,start:t0|0,origin:location.origin},events:{onStateChange:e=>playing=e.data==1}});
+ lctx();showHits(id,t0);
  if(!V[id]){if(IA)await iaMeta(id).catch(()=>0);else if(S.key)await vids([id]).catch(()=>0);else V[id]={id,t:'YouTube',th:'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg',ch:'',cid:'',d:'',sec:0,r:1e9,lg:'',nk:1}}
  if(V[id]?.bl){stop();M.innerHTML='<p class="m">محتوى محظور</p>';return}
  if(!cat&&cur&&cur.id==id)cur.cat=subbed(V[id]?.cid)?'sub':'rnd';
@@ -354,7 +358,7 @@ function time(){sec='time';const d=+TS.rg,c=TS.cf;const t=sum(d==99999?0:d,c),ch
  M.insertAdjacentHTML('beforeend',charts(t,ch));$('#xa').onchange=e=>{TS.xa=e.target.value;time()};$('#rg').onchange=e=>{TS.rg=e.target.value;time()};$('#cf').onchange=e=>{TS.cf=e.target.value;time()}}
 /* البحث */
 const pid=s=>/[?&]list=([\w-]+)/.exec(s||'')?.[1]||(/^(PL|UU|OL|FL|LL)[\w-]+$/.test(s||'')?s:null);
-async function search(){const q=$('#q').value.trim();push();sec='search';stop();PLV=null;LCH='';PLID='';LQ=BAD.test(q)?'':q;setHash();$('#fpn').hidden=true;if(!q||BAD.test(q)){M.innerHTML=`<p class="m">${q?'لا توجد نتائج.':'اكتب كلمة للبحث ثم طبّق الفلاتر.'}</p>`;return}S.sh=[q,...(S.sh||[]).filter(x=>x!=q)].slice(0,30);save();$('#sg').hidden=true;M.innerHTML='<p class="m">جارٍ البحث...</p>';
+async function search(){const q=$('#q').value.trim();push();sec='search';stop();PLV=null;LCH='';PLID='';LQ=BAD.test(q)?'':q;setHash();$('#fpn').hidden=true;if(!q||BAD.test(q)){M.innerHTML=`<p class="m">${q?'لا توجد نتائج.':'اكتب كلمة للبحث ثم طبّق الفلاتر.'}</p>`;return}S.sh=[q,...(S.sh||[]).filter(x=>x!=q)].slice(0,30);save();$('#sg').hidden=true;if($('#fct')&&$('#fct').checked)return contentSearch(q);M.innerHTML='<p class="m">جارٍ البحث...</p>';
  let t=$('#ft').value;if(!t&&($('#fd').value||$('#fc').value)){t='video';$('#ft').value='video'}const p={part:'snippet',q,type:t||'video,channel,playlist',maxResults:24,safeSearch:'strict'};
  if(t=='video'){if($('#fd').value)p.videoDuration=$('#fd').value;if($('#fc').value)p.videoCaption='closedCaption'}
  if($('#fp').value)p.publishedAfter=new Date(Date.now()-$('#fp').value*864e5).toISOString();if($('#fl').value)p.relevanceLanguage=$('#fl').value;
@@ -428,6 +432,8 @@ M.onclick=async e=>{const t=e.target.closest('.ib')||e.target,d=t.dataset;
  if(d.ch){push();return chPage(d.ch)}
  if(d.ct)return chTab(d.ct);
  if(d.ut){UT=d.ut;return usage()}
+ if(d.seek){if(P&&P.seekTo)P.seekTo(+d.seek,true);return}
+ if(d.t0){if(P&&P.seekTo)P.seekTo(0,true);return}
  if(d.cp){copyLink();return}
  if(d.hl){push();return go('help','')}
  if(d.pv){push();return go('priv','')}
@@ -456,7 +462,7 @@ M.onclick=async e=>{const t=e.target.closest('.ib')||e.target,d=t.dataset;
  if(d.p){push();return watch(d.p,'les',{k:'les',p:d.ctx})}
  const c=t.closest('[data-c]');if(c){push();return chPage(c.dataset.c)}
  const p=t.closest('[data-pl]');if(p){const o=await pick('قائمة التشغيل',['عرض مقاطعها','إضافة إلى الدروس']);if(o==0){push();plView(p.dataset.pl)}if(o==1){const tp=await pickTopic();tp&&(await addPl(p.dataset.pl,tp),save())}return}
- const v=t.closest('[data-id]');if(v){push();watch(v.dataset.id,undefined,sec=='search'&&PLV&&PLV.includes(v.dataset.id)?{k:'pl',v:PLV}:null)}};
+ const v=t.closest('[data-id]');if(v){push();watch(v.dataset.id,undefined,sec=='search'&&PLV&&PLV.includes(v.dataset.id)?{k:'pl',v:PLV}:null,+v.dataset.t||0)}};
 M.onchange=e=>{if(e.target.id=='fi'){impFile(e.target.files[0]);return}if(e.target.id=='so'){CP.sort=e.target.value;return chRender()}const v=e.target.dataset.v;if(v){e.target.checked?S.done[v]=1:delete S.done[v];save();if(e.target.checked)try{ding()}catch(x){}if(sec=='watch'){lctx();cur&&info(cur.id)}else lessons()}};
 $('#go').onclick=search;$('#q').onkeydown=e=>{if(e.key=='Enter')search()};
 let CP=null;const num=n=>new Intl.NumberFormat('en',{notation:'compact'}).format(n);
@@ -570,4 +576,25 @@ const oS3=settings;settings=function(){oS3();const g=document.createElement('div
 (()=>{const p=$('#fpn>div');Object.entries({ft:'النوع',fd:'المدة',fp:'تاريخ النشر',fl:'اللغة',fc:'الترجمة'}).forEach(([id,n])=>{const s=$('#'+id),l=document.createElement('label');l.className='fld';l.innerHTML=`<span>${n}</span>`;s.before(l);l.append(s)});const bar=document.createElement('span');bar.className='fbar';bar.append($('#frs'),$('#fx'),$('#fgo'));p.append(bar)})();
 (()=>{const q=$('#q'),x=document.createElement('button');x.id='qx';x.type='button';x.textContent='×';q.after(x);const sync=()=>x.hidden=!q.value;sync();q.addEventListener('input',sync);new MutationObserver(sync).observe(M,{childList:true});x.onclick=()=>{q.value='';sync();q.focus();q.dispatchEvent(new Event('input'))}})();
 addEventListener('pointermove',e=>{const b=e.target.closest?.('.ib,.it,.tabs a,label.gc,.dn,.mn a,.pk a,.chip,.th u');if(b){const r=b.getBoundingClientRect();b.style.setProperty('--mx',e.clientX-r.left+'px');b.style.setProperty('--my',e.clientY-r.top+'px')}});
+
+const HITS={},L2=(a,e)=>S.set.lang=='ar'?a:e,toSec=t=>t.split(':').reduce((a,b)=>a*60+ +b,0),TSR=/(?:^|[\s(\[])((?:\d{1,2}:)?\d{1,2}:\d{2})(?=$|[\s)\].,\-–—:])/g;
+function hitsIn(text,q){const nq=NOR(q).trim(),ws=nq.split(/\s+/).filter(w=>w.length>1),o=[];String(text||'').split(/\n|<br>/).forEach(line=>{const ts=[...line.matchAll(TSR)];if(!ts.length)return;const plain=line.replace(/<[^>]+>/g,' '),n=NOR(plain),st=n.includes(nq),wk=ws.length>0&&ws.every(w=>n.includes(w));if(st||wk)o.push({t:toSec(ts[0][1]),x:plain.replace(TSR,' ').replace(/\s+/g,' ').trim().slice(0,80),s:st?0:1})});return o}
+async function topicsFor(q){const h=/[\u0600-\u06ff]/.test(q)?'ar':S.set.lang=='fr'?'fr':'en',b=`https://${h}.wikipedia.org/w/api.php?format=json&origin=*&action=query`;
+ try{const s=await(await fetch(b+'&list=search&srlimit=1&srsearch='+encodeURIComponent(q))).json(),t=s.query.search[0]?.title;if(!t)return[];
+  const c=await(await fetch(b+'&prop=categories&clshow=!hidden&cllimit=12&titles='+encodeURIComponent(t))).json(),cats=(Object.values(c.query.pages)[0].categories||[]).map(x=>x.title.replace(/^[^:]+:/,'')).filter(x=>!/articles|wikipedia|pages|stubs|مقالات|ويكيبيديا|صفحات/i.test(x));return[t,...cats]}catch(e){return[]}}
+function mark(list){list.forEach(v=>{const el=M.querySelector(`.cd[data-id="${v.id}"]`),h=HITS[v.id];if(!el||!h)return;el.dataset.t=h[0].t;const th=el.querySelector('.th');th.insertAdjacentHTML('beforeend','<span class="rl"></span>'+(v.sec?h.map(x=>`<span class="mk" style="left:${Math.min(99,x.t/v.sec*100)}%"></span>`).join(''):'')+`<span class="mt">${hms(h[0].t)}</span>`)})}
+async function contentSearch(q){const log=[],P1=()=>{M.innerHTML=`<div class="cs"><h3>${L2('البحث في المحتوى','Content search')}</h3><ol class="csp">${log.map(l=>`<li>${l}</li>`).join('')}</ol></div>`};
+ log.push(L2('المرحلة 1: تحديد المواضيع المرتبطة...','Step 1: finding related topics...'));P1();
+ const qs=[...new Set([q,...await topicsFor(q)])].slice(0,3);log[0]=L2('المرحلة 1: المواضيع (الأقرب أولاً): ','Step 1: topics (closest first): ')+esc(qs.join(' ← '));log.push(L2('المرحلة 2: جلب المقاطع وبياناتها...','Step 2: fetching videos and their data...'));P1();
+ const ids=[];for(const k of qs){try{(await api('search',{part:'snippet',q:k,type:'video',maxResults:15,safeSearch:'strict'},true)).items.forEach(x=>{const i=x.id.videoId;if(i&&!ids.includes(i))ids.push(i)})}catch(e){}}
+ const vs=await vids(ids.slice(0,45),true);log[1]=L2('المرحلة 2: ','Step 2: ')+vs.length+L2(' مقطعاً للفحص',' videos to scan');log.push(L2('المرحلة 3: البحث عن العبارة في الفصول والتعليقات...','Step 3: looking for the phrase in chapters and comments...'));P1();
+ vs.forEach(v=>{const h=hitsIn(DS[v.id],q);if(h.length)HITS[v.id]=h});
+ await Promise.all(vs.filter(v=>!HITS[v.id]).slice(0,12).map(async v=>{try{const j=await api('commentThreads',{part:'snippet',videoId:v.id,searchTerms:q,maxResults:20,order:'relevance',textFormat:'plainText'},true),h=(j.items||[]).flatMap(c=>hitsIn(c.snippet.topLevelComment.snippet.textDisplay,q));if(h.length)HITS[v.id]=h}catch(e){}}));
+ const out=vs.filter(v=>HITS[v.id]).map(v=>{const h=[...new Map([...HITS[v.id]].sort((a,b)=>a.s-b.s||a.t-b.t).map(x=>[x.t,x])).values()].slice(0,6);HITS[v.id]=h.sort((a,b)=>a.t-b.t);return{v,s:Math.min(...h.map(x=>x.s))}}).sort((a,b)=>a.s-b.s);
+ if(sec!='search'||LQ!=(BAD.test(q)?'':q))return;
+ M.innerHTML=out.length?`<h3>${L2('نتائج البحث في المحتوى','Content search results')}: «${esc(q)}»</h3><p class="m">${L2('العلامة الحمراء تُظهر موضع ذكر العبارة. افتح المقطع للانتقال إليه مباشرة.','The red mark shows where the phrase is mentioned. Open a video to jump straight there.')}</p>`+grid(out.map(o=>o.v)):`<p class="m">${L2('لم أجد مقطعاً يذكر العبارة في فصوله أو تعليقاته. جرّب عبارة أوسع أو ألغِ خيار البحث في المحتوى.','No video mentioning the phrase was found in its chapters or comments. Try a broader phrase or turn off content search.')}</p>`;
+ mark(out.map(o=>o.v))}
+function showHits(id,t0){const h=HITS[id],B=$('#ht');if(!B||!h)return;B.innerHTML=`<h4>${L2('مواضع ذكر العبارة','Where the phrase is mentioned')}</h4><div class="bar">${t0?`<button data-t0="1">${L2('مشاهدة من البداية','Watch from the start')}</button>`:''}${h.map(x=>`<button class="mvb" data-seek="${x.t}">${hms(x.t)} — ${esc(x.x)}</button>`).join('')}</div>`}
+(()=>{const b=document.createElement('label');b.className='gc';b.style.gridColumn='1/-1';b.innerHTML='<input type="checkbox" id="fct"><span>البحث في المحتوى (عبارة داخل المقاطع)</span>';$('#fpn .fbar').before(b);$('#frs').addEventListener('click',()=>$('#fct').checked=false)})();
+Object.assign(EN,{'البحث في المحتوى (عبارة داخل المقاطع)':'Search inside content (phrase in videos)'});
 </script></body></html>
